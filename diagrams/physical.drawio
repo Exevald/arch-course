@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-17T00:00:00.000Z" agent="arch-course" version="32.4.1" type="device">
+  <diagram id="physical" name="physical">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" value="&lt;b&gt;Браузеры игроков&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;интернет&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="70" width="230" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="edge" value="&lt;b&gt;CDN + API edge&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;версионированный клиент&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="370" y="70" width="230" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="route" value="&lt;b&gt;Региональная маршрутизация&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;RTT + свободная ёмкость&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="760" y="70" width="320" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#526B86;strokeWidth=2;endArrow=block;endFill=1;fontColor=#445D75;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="client" target="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#526B86;strokeWidth=2;endArrow=block;endFill=1;fontColor=#445D75;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="edge" target="route">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ra" value="&lt;b&gt;Регион A&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;зоны доступности 1 и 2&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F8FBFF;strokeColor=#8AA9CB;strokeWidth=2;fontColor=#17324D;fontSize=16;align=left;verticalAlign=top;spacingLeft=14;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="240" width="520" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="rb" value="&lt;b&gt;Регион B&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;зоны доступности 1 и 2&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F8FBFF;strokeColor=#8AA9CB;strokeWidth=2;fontColor=#17324D;fontSize=16;align=left;verticalAlign=top;spacingLeft=14;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="240" width="520" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="acontrol" value="&lt;b&gt;Control plane&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;API + подбор&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="305" width="200" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="agame" value="&lt;b&gt;Game pool&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;независимые матчи&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#D9E8FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="325" y="305" width="200" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="adb" value="&lt;b&gt;Regional result / bus&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;outbox и события&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#E7F5E9;strokeColor=#43815A;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="425" width="200" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="aspect" value="&lt;b&gt;Spectator pool&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;отдельный fan-out&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="325" y="425" width="200" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="bcontrol" value="&lt;b&gt;Control plane&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;API + подбор&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="680" y="305" width="200" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="bgame" value="&lt;b&gt;Game pool&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;независимые матчи&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#D9E8FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="925" y="305" width="200" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="bdb" value="&lt;b&gt;Regional result / bus&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;outbox и события&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#E7F5E9;strokeColor=#43815A;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="680" y="425" width="200" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="bspect" value="&lt;b&gt;Spectator pool&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;отдельный fan-out&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="925" y="425" width="200" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="регион A" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#526B86;strokeWidth=2;endArrow=block;endFill=1;fontColor=#445D75;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="route" target="ra">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" value="регион B" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#526B86;strokeWidth=2;endArrow=block;endFill=1;fontColor=#445D75;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="route" target="rb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
