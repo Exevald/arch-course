@@ -1,6 +1,6 @@
 # Архитектурное решение: World of Webcraft
 
-[Исходная архитектурная ката](https://fundamentalsofsoftwarearchitecture.com/katas/kata?id=WorldOfWebcraft)
+[Исходная архитектурная ката](https://nealford.com/katas/kata?id=WorldOfWebcraft)
 
 ## 1. Задача и бизнес-цели
 
