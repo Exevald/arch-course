@@ -8,7 +8,7 @@
         <mxCell id="client" value="&lt;b&gt;Браузеры игроков&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;интернет&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="50" y="70" width="230" height="75" as="geometry" />
         </mxCell>
-        <mxCell id="edge" value="&lt;b&gt;CDN + API edge&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;версионированный клиент&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="edge" value="&lt;b&gt;CDN + API edge&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;клиент + ассеты по hash&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="370" y="70" width="230" height="75" as="geometry" />
         </mxCell>
         <mxCell id="route" value="&lt;b&gt;Региональная маршрутизация&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;RTT + свободная ёмкость&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
@@ -29,7 +29,7 @@
         <mxCell id="acontrol" value="&lt;b&gt;Control plane&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;API + подбор&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="80" y="305" width="200" height="75" as="geometry" />
         </mxCell>
-        <mxCell id="agame" value="&lt;b&gt;Game pool&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;независимые матчи&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#D9E8FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="agame" value="&lt;b&gt;Game pool&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;матчи + изолированные Lua rules&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#D9E8FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="325" y="305" width="200" height="75" as="geometry" />
         </mxCell>
         <mxCell id="adb" value="&lt;b&gt;Regional result / bus&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;outbox и события&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#E7F5E9;strokeColor=#43815A;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
@@ -41,7 +41,7 @@
         <mxCell id="bcontrol" value="&lt;b&gt;Control plane&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;API + подбор&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EAF2FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="680" y="305" width="200" height="75" as="geometry" />
         </mxCell>
-        <mxCell id="bgame" value="&lt;b&gt;Game pool&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;независимые матчи&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#D9E8FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="bgame" value="&lt;b&gt;Game pool&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;матчи + изолированные Lua rules&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#D9E8FF;strokeColor=#365B85;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="925" y="305" width="200" height="75" as="geometry" />
         </mxCell>
         <mxCell id="bdb" value="&lt;b&gt;Regional result / bus&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;outbox и события&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#E7F5E9;strokeColor=#43815A;strokeWidth=2;fontColor=#17324D;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
