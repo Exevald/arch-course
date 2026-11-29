@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "diagrams:check": "likec4 validate diagrams/likec4",
+    "diagrams:drawio": "likec4 export drawio -o diagrams/generated diagrams/likec4",
+    "diagrams:render": "npm run diagrams:check && likec4 export png -o diagrams/generated --flat --notation diagrams/likec4"
+  },
+  "devDependencies": {
+    "likec4": "1.61.1"
+  }
+}

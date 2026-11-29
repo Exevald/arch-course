@@ -1,0 +1,151 @@
+specification {
+  element actor { style { shape person; color green } }
+  element external { style { color gray } }
+  element system { style { color gray } }
+  element container
+  element component
+  element data { style { shape cylinder; color amber } }
+
+}
+
+model {
+  player = actor 'Игрок'
+  spectator = actor 'Наблюдатель'
+  creator = actor 'Автор контента / организатор'
+  payments = external 'Платёжный провайдер'
+  cdn = external 'CDN'
+
+  wow = system 'World of Webcraft' {
+    web = container 'Браузерный клиент' {
+      ui = component 'UI shell' { description 'Меню, очередь, магазин и ошибки' }
+      gameView = component 'Game view' { description 'Карта, HUD и видимые объекты' }
+      input = component 'Input & prediction' { description 'Команды и согласование со снимком' }
+      net = component 'Network adapters' { description 'HTTPS, WebSocket и reconnect' }
+      cache = component 'Asset cache' { description 'Манифест, hash и локальный кэш' }
+    }
+    bff = container 'API / BFF' { description 'Вход, меню, каталог и покупка' }
+    app = container 'Модульное приложение' { description 'Player, Commerce, Tournament и каталог' }
+    matchmaker = container 'Matchmaker + allocator' { description 'Подбор группы и резервирование слота' }
+    runtime = container 'Game runtime' {
+      ingress = component 'Командный шлюз' { description 'Роль, токен, порядок и лимиты команд' }
+      loop = component 'Game loop' { description 'Авторитетный tick и состояние матча' }
+      lua = component 'Lua host' { description 'Узкий API и изолированное исполнение правил' }
+      projection = component 'Проекции состояния' { description 'Раздельная видимость игрока и зрителя' }
+      result = component 'Фиксация результата' { description 'Итог матча и outbox' }
+    }
+    spectatorGateway = container 'Spectator gateway' { description 'Задержанная read-only трансляция' }
+    pipeline = container 'Content pipeline' { description 'Сборка, проверка Lua, модерация и публикация' }
+    playerDb = data 'Player / Commerce DB' { description 'Аккаунты, права и рейтинг' }
+    resultDb = data 'Результаты и outbox' { description 'Завершённые матчи и события' }
+    assets = data 'Пакеты и ресурсы' { description 'Неизменяемые версии по hash' }
+  }
+
+  player -> wow 'Играет и покупает'
+  spectator -> wow 'Наблюдает за матчем'
+  creator -> wow 'Публикует контент и проводит турнир'
+  wow -> payments 'Подтверждает оплату'
+  wow -> cdn 'Публикует версии ресурсов'
+
+  player -> wow.web 'Открывает игру'
+  spectator -> wow.web 'Открывает режим наблюдения'
+  creator -> wow.web 'Создаёт пакет или турнир'
+  wow.web -> wow.bff 'Меню, очередь, покупка; HTTPS'
+  wow.web -> wow.runtime 'Команды и состояние матча; WSS'
+  wow.web -> wow.spectatorGateway 'Трансляция зрителю; WSS'
+  wow.web -> cdn 'Загружает ресурсы по hash; HTTPS'
+  wow.bff -> wow.app 'Профиль, права и турнир'
+  wow.bff -> wow.matchmaker 'Заявка на матч'
+  wow.app -> wow.playerDb 'Читает и записывает профиль и права'
+  wow.app -> payments 'Заказ и подтверждение оплаты'
+  wow.matchmaker -> wow.playerDb 'Читает рейтинг и подтверждённые права'
+  wow.matchmaker -> wow.runtime 'Создаёт матч на зарезервированном узле'
+  wow.runtime -> wow.resultDb 'Пишет результат и outbox'
+  wow.runtime -> wow.spectatorGateway 'Передаёт проекцию для зрителей'
+  wow.pipeline -> wow.assets 'Публикует проверенный пакет'
+  wow.pipeline -> wow.app 'Обновляет версию в каталоге'
+  wow.assets -> cdn 'Отдаёт опубликованные версии'
+
+  wow.web.ui -> wow.web.net 'Запрашивает данные и подключение'
+  wow.web.input -> wow.web.net 'Передаёт намерения игрока'
+  wow.web.net -> wow.web.gameView 'Передаёт авторитетные дельты'
+  wow.web.cache -> wow.web.gameView 'Отдаёт проверенные ресурсы'
+  wow.web.net -> wow.bff 'HTTPS'
+  wow.web.net -> wow.runtime.ingress 'WSS: команды игрока'
+  wow.web.cache -> cdn 'HTTPS: ресурсы по hash'
+
+  wow.runtime.ingress -> wow.runtime.loop 'Передаёт допустимые команды'
+  wow.runtime.loop -> wow.runtime.lua 'Вызывает правила через host API'
+  wow.runtime.loop -> wow.runtime.projection 'Публикует состояние видимости'
+  wow.runtime.loop -> wow.runtime.result 'Передаёт финальный итог'
+  wow.runtime.projection -> wow.web.net 'Дельты игроку'
+  wow.runtime.projection -> wow.spectatorGateway 'Проекция зрителю'
+  wow.runtime.result -> wow.resultDb 'Атомарно пишет итог и outbox'
+}
+
+views {
+  view index {
+    title 'C4 L1 · Системный контекст'
+    include player, spectator, creator, wow, payments, cdn
+    include player -> wow, spectator -> wow, creator -> wow, wow -> payments, wow -> cdn
+  }
+
+  view containers {
+    title 'C4 L2 · Путь игрока к матчу и результату'
+    autoLayout LeftRight 100 80
+    include player, wow.web, wow.bff, wow.matchmaker, wow.runtime, wow.resultDb
+    include player -> wow.web, wow.web -> wow.bff, wow.bff -> wow.matchmaker
+    include wow.matchmaker -> wow.runtime, wow.web -> wow.runtime, wow.runtime -> wow.resultDb
+  }
+
+  view spectators {
+    title 'C4 L2 · Изоляция зрительского потока'
+    autoLayout LeftRight 100 80
+    include spectator, wow.web, wow.runtime, wow.spectatorGateway
+    include spectator -> wow.web, wow.web -> wow.spectatorGateway
+    include wow.runtime -> wow.spectatorGateway
+  }
+
+  view commerce {
+    title 'C4 L2 · Покупка и права игрока'
+    autoLayout LeftRight 100 80
+    include player, wow.web, wow.bff, wow.app, wow.playerDb, payments
+    include player -> wow.web, wow.web -> wow.bff, wow.bff -> wow.app
+    include wow.app -> payments, wow.app -> wow.playerDb
+  }
+
+  view content {
+    title 'C4 L2 · Публикация контента'
+    autoLayout LeftRight 100 80
+    include creator, wow.web, wow.bff, wow.app, wow.pipeline, wow.assets, cdn
+    include creator -> wow.web, wow.web -> wow.bff, wow.pipeline -> wow.app
+    include wow.pipeline -> wow.assets, wow.assets -> cdn, wow.web -> cdn
+  }
+
+  view client of wow.web {
+    title 'C4 L3 · Браузерный клиент'
+    autoLayout LeftRight 100 80
+    include wow.web.ui, wow.web.gameView, wow.web.input, wow.web.net, wow.web.cache
+    include wow.bff, wow.runtime.ingress, cdn
+    include wow.web.ui -> wow.web.net, wow.web.input -> wow.web.net
+    include wow.web.net -> wow.web.gameView, wow.web.cache -> wow.web.gameView
+    include wow.web.net -> wow.bff, wow.web.net -> wow.runtime.ingress
+    include wow.web.cache -> cdn
+  }
+
+  view gameRuntime of wow.runtime {
+    title 'C4 L3 · Авторитетный игровой runtime'
+    autoLayout LeftRight 100 80
+    include wow.runtime.ingress, wow.runtime.loop, wow.runtime.lua
+    include wow.runtime.projection, wow.runtime.result
+    include wow.web.net, wow.spectatorGateway, wow.resultDb
+    include wow.web.net -> wow.runtime.ingress
+    include wow.runtime.ingress -> wow.runtime.loop
+    include wow.runtime.loop -> wow.runtime.lua
+    include wow.runtime.loop -> wow.runtime.projection
+    include wow.runtime.loop -> wow.runtime.result
+    include wow.runtime.projection -> wow.web.net
+    include wow.runtime.projection -> wow.spectatorGateway
+    include wow.runtime.result -> wow.resultDb
+  }
+
+}
