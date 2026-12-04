@@ -71,7 +71,34 @@
 
 ### 3.2 Процессное представление
 
-![Последовательность от поиска матча до подтверждённого результата](diagrams/match-sequence.svg)
+```mermaid
+sequenceDiagram
+    actor Player as Игрок
+    participant Web as Браузер
+    participant BFF as API / BFF
+    participant MM as Matchmaker + allocator
+    participant Runtime as Game runtime
+    participant CDN as CDN
+    participant DB
+
+    Player->>Web: Выбирает карту и режим
+    Web->>BFF: Создать заявку
+    BFF->>MM: Подобрать группу и зарезервировать слот
+    MM->>Runtime: Создать матч с закреплёнными версиями
+    Runtime-->>MM: Матч готов, matchId
+    MM-->>BFF: Назначение и короткий токен
+    BFF-->>Web: Адрес матча и версии ресурсов
+    Web->>CDN: Загрузить manifest и ассеты по hash
+    CDN-->>Web: Проверенный пакет
+    Web->>Runtime: WSS: токен и подключение
+    loop Пока матч активен
+        Web->>Runtime: Команды от игрока с временными метками
+        Runtime-->>Web: Авторитетные snapshot / delta
+    end
+    Runtime->>DB: Запись результатов
+    DB-->>Runtime: ОК
+    Runtime-->>Web: Итог матча подтверждён
+```
 
 1. Клиент с сессией отправляет заявку на карту и режим. Matchmaker читает рейтинг, собирает совместимую группу и
    применяет согласованную политику расширения диапазона.
